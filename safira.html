@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Love Page</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 80px;
+            background: url("WhatsApp Image 2025-03-27 at 22.37.37_f73528bc.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            /* biar teks terlihat jelas */
+            text-shadow: 1px 1px 3px white;
+            /* kasih bayangan teks biar kontras */
+        }
+
+        h1 {
+            color: crimson;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #iya,
+        #iya2 {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #tidak,
+        #tidak2 {
+            background-color: #888;
+            color: white;
+        }
+
+        #playMusic {
+            background-color: #ff9f1c;
+            color: white;
+            margin-top: 30px;
+        }
+
+        #backBtn {
+            background-color: #3b82f6;
+            color: white;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 16px;
+            font-size: 16px;
+        }
+
+        #secretMessage {
+            display: none;
+            font-size: 22px;
+            margin-top: 20px;
+            color: darkred;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Halaman Pertama -->
+    <div id="page1">
+        <h1>Apakah kamu semangat hari ini? 😊</h1>
+        <button id="iya">Iya</button>
+        <button id="tidak">Tidak</button><br>
+        <button id="playMusic">🎵 Play Music</button>
+        <audio id="bgMusic" src="SHAUN feat. Conor Maynard - Way Back Home.mp3"></audio>
+    </div>
+
+    <!-- Halaman Kedua -->
+    <div id="page2" style="display:none;">
+        <h1>Apakah kamu sayang aku? </h1>
+        <button id="iya2">Iyaa</button>
+        <button id="tidak2">Tidak</button>
+        <p id="secretMessage">💌 Aku juga sayang kamuuu! 😘❤️</p>
+        <button id="backBtn">⬅️ Kembali</button>
+    </div>
+
+    <script>
+        // Musik Play
+        const playMusicBtn = document.getElementById("playMusic");
+        const bgMusic = document.getElementById("bgMusic");
+
+        playMusicBtn.addEventListener("click", () => {
+            bgMusic.play();
+        });
+
+        // Navigasi halaman
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+
+        document.getElementById("iya").addEventListener("click", () => {
+            page1.style.display = "none";
+            page2.style.display = "block";
+        });
+
+        // Tombol Tidak (Halaman 1) -> tidak bergerak
+        document.getElementById("tidak").addEventListener("click", () => {
+            alert("Ayo semangat dong sayangku! 💪❤️");
+        });
+
+        // Tombol Tidak (Halaman 2) -> lari-lari
+        const noBtn = document.getElementById("tidak2");
+        function moveButton() {
+            const x = Math.floor(Math.random() * (window.innerWidth - 100));
+            const y = Math.floor(Math.random() * (window.innerHeight - 50));
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        noBtn.addEventListener("mouseover", moveButton);   // buat PC
+        noBtn.addEventListener("touchstart", moveButton);  // buat HP
+
+        // Tombol Iyaa (Halaman 2) -> Munculkan pesan rahasia
+        document.getElementById("iya2").addEventListener("click", () => {
+            document.getElementById("secretMessage").style.display = "block";
+        });
+
+        document.getElementById("backBtn").addEventListener("click", () => {
+            page2.style.display = "none";
+            page1.style.display = "block";
+        });
+    </script>
+
+</body>
+
+</html>
